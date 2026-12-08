@@ -1,0 +1,68 @@
+/* ================= Netflix-style layout (body.nx) ================= */
+body.nx .doors{display:none}
+body.nx .side{display:none}
+/* computers and tablets: top text menu, no bottom bar */
+@media (min-width:701px){
+  body.nx .nav{display:flex;gap:clamp(14px,1.6vw,24px)}
+  body.nx .tabs{display:none}
+  body.nx{padding-bottom:0}
+  body.nx .search{width:170px} body.nx .search:focus{width:220px}
+}
+@media (min-width:701px) and (max-width:1000px){ body.nx .lang-sel{display:none} body.nx .nav{gap:12px} body.nx .nav a{font-size:13px} }
+/* hover: covers grow like Netflix (mouse only) */
+@media (hover:hover) and (pointer:fine){
+  body.nx .track{padding-top:16px;padding-bottom:22px;margin-top:-12px}
+  body.nx .card{position:relative;transition:transform .25s ease .15s, z-index 0s .15s}
+  body.nx .card:hover{transform:scale(1.1);z-index:5}
+  body.nx .card:hover .art{box-shadow:0 18px 40px rgba(0,0,0,.65)}
+}
+/* phones: category chips under the logo + one tall poster card */
+@media (max-width:700px){
+  body.nx{--hdr:108px}
+  body.nx .top{flex-wrap:wrap;height:auto;min-height:var(--hdr);row-gap:0;padding-top:6px;align-content:flex-start}
+  body.nx .top .brand,body.nx .top .tools{height:50px}
+  body.nx .nav{display:flex;order:3;width:100%;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+  body.nx .nav::-webkit-scrollbar{display:none}
+  body.nx .nav a{flex:none;border:1px solid rgba(244,248,255,.35);border-radius:999px;padding:5px 14px;font-size:13.5px;color:var(--ink)}
+  body.nx .nav a.on{background:var(--ink);color:var(--night);border-color:var(--ink)} body.nx .nav a.on::after{display:none}
+  body.nx .nav a[href="#home"]{display:none}
+  body.nx .top:not(.solid):not(.plain){background:linear-gradient(rgba(11,15,26,.96),rgba(11,15,26,.85))}
+  body.nx .hero{margin:6px 16px 0;height:min(132vw,600px);min-height:0;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(244,248,255,.08)}
+  body.nx .slide::after{background:linear-gradient(0deg, rgba(11,15,26,.97) 0%, rgba(11,15,26,.6) 30%, rgba(11,15,26,0) 58%)}
+  body.nx .sl-cover{inset:0;top:0;transform:none!important;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  body.nx .sl-cover.sq{border-radius:0}
+  body.nx .sl-yr{top:38%;inset-inline-end:auto;left:50%;transform:translate(-50%,-50%);font-size:150px}
+  body.nx .sl-in{inset:auto 16px 20px 16px;max-width:none;text-align:center}
+  body.nx .sl-in h1{font-size:26px;margin:6px 0 0}
+  body.nx .sl-kind{justify-content:center;font-size:12.5px}
+  body.nx .sl-desc,body.nx .sl-meta,body.nx .hero-nav{display:none}
+  body.nx .sl-in .btns{justify-content:center;flex-wrap:nowrap;margin-top:14px}
+  body.nx .sl-in .btns .btn{flex:1;justify-content:center;max-width:170px}
+  body.nx .row{margin-top:30px}
+  body.nx .row-h h2{font-family:var(--sans);font-weight:700;font-size:17px}
+}
+/* ---------- TV: slim side menu, big covers, moves with the remote ---------- */
+body.nx.tv{font-size:18px;--pad:56px}
+body.nx.tv .side{display:flex;flex-direction:column;gap:6px;position:fixed;z-index:46;inset:0 auto 0 0;width:96px;padding:28px 16px;
+  background:linear-gradient(90deg,rgba(5,8,14,.97) 60%,rgba(5,8,14,0));transition:width .2s}
+body.nx.tv .side:focus-within{width:270px;background:rgba(5,8,14,.97);box-shadow:30px 0 60px rgba(0,0,0,.6)}
+body.nx.tv .side a{display:flex;align-items:center;gap:20px;height:56px;padding:0 18px;border-radius:12px;color:var(--mist);font-weight:700;font-size:20px;white-space:nowrap;overflow:hidden}
+body.nx.tv .side a svg.i{width:28px;height:28px}
+body.nx.tv .side a span{opacity:0;transition:opacity .15s} body.nx.tv .side:focus-within a span{opacity:1}
+body.nx.tv .side a.on{color:var(--ink)} body.nx.tv .side a.on svg.i{color:var(--blue)}
+body.nx.tv .side a:focus{outline:none;background:var(--ink);color:var(--night)} body.nx.tv .side a:focus svg.i{color:var(--night)}
+body.nx.tv .side .side-logo{height:64px;margin-bottom:18px;padding:0 10px} body.nx.tv .side .side-logo svg{width:44px;height:44px}
+body.nx.tv .nav,body.nx.tv .tabs,body.nx.tv .top .brand{display:none}
+body.nx.tv{padding-bottom:0}
+body.nx.tv main,body.nx.tv footer{margin-left:96px}
+body.nx.tv .top{padding-left:126px}
+body.nx.tv .hero{height:72vh}
+body.nx.tv .sl-in h1{font-size:64px}
+body.nx.tv .card{width:340px} body.nx.tv .card.k-b,body.nx.tv .card.k-c{width:210px} body.nx.tv .card.k-a{width:230px} body.nx.tv .card.k-r{width:260px}
+body.nx.tv .track{padding-top:22px;padding-bottom:28px;margin-top:-16px;gap:22px}
+body.nx.tv .row-h h2{font-size:30px}
+body.nx.tv a:focus,body.nx.tv button:focus{outline:none}
+body.nx.tv .card:focus{z-index:5}
+body.nx.tv .card:focus .art{transform:scale(1.12);box-shadow:0 0 0 4px var(--ink),0 0 30px 6px rgba(77,163,255,.55);transition:transform .2s,box-shadow .2s}
+body.nx.tv .btn:focus{box-shadow:0 0 0 4px var(--blue);transform:scale(1.06)}
+body.nx.tv .row-h:focus h2{color:var(--blue-hi)}
