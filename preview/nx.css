@@ -38,6 +38,8 @@ body.nx .side{display:none}
   body.nx .sl-desc,body.nx .sl-meta,body.nx .hero-nav{display:none}
   body.nx .sl-in .btns{justify-content:center;flex-wrap:nowrap;margin-top:14px}
   body.nx .sl-in .btns .btn{flex:1;justify-content:center;max-width:170px}
+  body.nx .slide:has(.sl-cover) .sl-in h1,body.nx .slide:has(.sl-cover) .sl-kind{display:none}
+  body.nx .slide:has(.sl-cover)::after{background:linear-gradient(0deg, rgba(11,15,26,.92) 0%, rgba(11,15,26,0) 26%)}
   body.nx .row{margin-top:30px}
   body.nx .row-h h2{font-family:var(--sans);font-weight:700;font-size:17px}
 }
