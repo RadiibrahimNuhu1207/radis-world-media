@@ -29,7 +29,7 @@ jobs:
           while read -r f; do
             [ -z "$f" ] && continue
             [ -s "comics/thorn/server/$f" ] || curl -fsSL --retry 3 -o "comics/thorn/server/$f" "https://radisworld.pythonanywhere.com/media/comics/pages/$f"
-            [ -s "comics-web/thorn/server/$f" ] || curl -fsSL --retry 3 -o "comics-web/thorn/server/$f" "https://radisworld.pythonanywhere.com/media/thumbs/1100/comics/pages/$f"
+            [ -s "comics-web/thorn/server/$f" ] || convert "comics/thorn/server/$f" -resize '1100x>' -quality 85 "comics-web/thorn/server/$f"
           done < tools/comic_pages.txt
       - name: Commit
         run: |
