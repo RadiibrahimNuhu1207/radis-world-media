@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install -q pillow
       - name: Download
         run: |
           mkdir -p books/pdf
@@ -29,7 +30,7 @@ jobs:
           while read -r f; do
             [ -z "$f" ] && continue
             [ -s "comics/thorn/server/$f" ] || curl -fsSL --retry 3 -o "comics/thorn/server/$f" "https://radisworld.pythonanywhere.com/media/comics/pages/$f"
-            [ -s "comics-web/thorn/server/$f" ] || convert "comics/thorn/server/$f" -resize '1100x>' -quality 85 "comics-web/thorn/server/$f"
+            [ -s "comics-web/thorn/server/$f" ] || python3 -c "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB');im.thumbnail((1100,99999));im.save(sys.argv[2],quality=85)" "comics/thorn/server/$f" "comics-web/thorn/server/$f"
           done < tools/comic_pages.txt
       - name: Commit
         run: |
