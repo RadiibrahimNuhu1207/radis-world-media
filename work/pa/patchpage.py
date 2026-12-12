@@ -34,6 +34,7 @@ def text_mask(region):
             ys = np.array([p[0] for p in pts]); xs = np.array([p[1] for p in pts])
             bh, bw = np.ptp(ys) + 1, np.ptp(xs) + 1
             vals = sm[ys, xs]
+            if min(bh, bw) < max(6, 30 // s): continue            # thin strips (stray bits), not boxes or bubbles
             if vals.std(axis=0).mean() > 14: continue          # not flat: part of the picture
             if len(pts) / (bh * bw) < 0.38: continue
             keep[ys, xs] = True
