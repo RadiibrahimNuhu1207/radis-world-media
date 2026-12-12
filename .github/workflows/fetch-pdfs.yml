@@ -22,7 +22,7 @@ jobs:
           mkdir -p comics/originals
           while read -r f; do
             [ -z "$f" ] && continue
-            [ -s "comics/originals/$f" ] && continue
+            [ -e "comics/originals/$f" ] && continue
             curl -fsSL --retry 3 -o "comics/originals/$f" "https://radisworld.pythonanywhere.com/media/comics/pages/$f"
           done < tools/comic_originals.txt
           mkdir -p comics/thorn/server/fix comics-web/thorn/server/fix
