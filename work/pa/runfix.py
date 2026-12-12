@@ -21,10 +21,15 @@ for key, slots in JOBS.items():                       # key like "5-02"
         if s == "TBC": continue
         pid = f"F{ep}-{pg:02d}{s}"; local = f"/tmp/panels/{pid}.jpg"
         ok = False
-        for _ in range(4):
+        for _ in range(8):
             try:
-                if not os.path.exists(local): urllib.request.urlretrieve(BASE + pid + ".jpg", local)
-                from PIL import Image as _I; _I.open(local).load(); ok = True; break
+                if not os.path.exists(local):
+                    r = urllib.request.urlopen(BASE + pid + ".jpg", timeout=60); data = r.read()
+                    if len(data) != int(r.headers.get("Content-Length", len(data))): raise IOError("short")
+                    open(local, "wb").write(data)
+                from PIL import Image as _I; _I.open(local).load()
+                if not open(local, "rb").read()[-2:] == b"\xff\xd9": raise IOError("no end")
+                ok = True; break
             except Exception:
                 if os.path.exists(local): os.remove(local)
         if not ok: jobs = None; break                          # panel not drawn yet: do this page later
