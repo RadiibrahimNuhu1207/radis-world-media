@@ -15,11 +15,17 @@ for key, slots in JOBS.items():                       # key like "5-02"
     c = Comic.objects.get(title__contains=f"Episode {ep}:", title__startswith="The Thorn")
     page = c.pages.all()[pg - 1]
     jobs = []
+    out = os.path.join(out_dir, os.path.basename(page.image.name).rsplit(".", 1)[0] + ".jpg")
+    if os.path.exists(out) and "--redo" not in sys.argv: done.append(out.split("/media/")[1]); continue
     for s in slots:
         if s == "TBC": continue
         pid = f"F{ep}-{pg:02d}{s}"; local = f"/tmp/panels/{pid}.jpg"
-        if not os.path.exists(local): urllib.request.urlretrieve(BASE + pid + ".jpg", local)
+        if not os.path.exists(local):
+            try: urllib.request.urlretrieve(BASE + pid + ".jpg", local)
+            except Exception: jobs = None; break               # panel not drawn yet: do this page later
         jobs.append((s, local))
+    if jobs is None:
+        print("wait", key); continue
     out = os.path.join(out_dir, os.path.basename(page.image.name).rsplit(".", 1)[0] + ".jpg")
     patch(page.image.path, out, jobs, tbc="TBC" in slots)
     done.append(out.split("/media/")[1]); print("ok", key, out)
