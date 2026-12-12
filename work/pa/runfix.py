@@ -20,9 +20,14 @@ for key, slots in JOBS.items():                       # key like "5-02"
     for s in slots:
         if s == "TBC": continue
         pid = f"F{ep}-{pg:02d}{s}"; local = f"/tmp/panels/{pid}.jpg"
-        if not os.path.exists(local):
-            try: urllib.request.urlretrieve(BASE + pid + ".jpg", local)
-            except Exception: jobs = None; break               # panel not drawn yet: do this page later
+        ok = False
+        for _ in range(4):
+            try:
+                if not os.path.exists(local): urllib.request.urlretrieve(BASE + pid + ".jpg", local)
+                from PIL import Image as _I; _I.open(local).load(); ok = True; break
+            except Exception:
+                if os.path.exists(local): os.remove(local)
+        if not ok: jobs = None; break                          # panel not drawn yet: do this page later
         jobs.append((s, local))
     if jobs is None:
         print("wait", key); continue
