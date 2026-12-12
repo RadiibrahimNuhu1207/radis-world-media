@@ -1,0 +1,25 @@
+name: Copy book PDFs from the site
+on:
+  push:
+    paths: ["tools/pdf_list.txt"]
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p books/pdf
+          while read -r f; do
+            [ -z "$f" ] && continue
+            [ -s "books/pdf/$f" ] && continue
+            curl -fsSL --retry 3 -o "books/pdf/$f" "https://radisworld.pythonanywhere.com/media/books/pdf/$f"
+            head -c 4 "books/pdf/$f" | grep -q "%PDF" || { echo "not a pdf: $f"; exit 1; }
+          done < tools/pdf_list.txt
+          ls -la books/pdf
+      - name: Commit
+        run: |
+          git config user.name "radis-world-bot"; git config user.email "actions@users.noreply.github.com"
+          git add books/pdf && git commit -m "Book PDFs copied from the site" && git push || echo "nothing new"
